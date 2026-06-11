@@ -1,10 +1,10 @@
 const OpenAI = require('openai');
 
-const apiKey = process.env.OPENAI_API_KEY;
+const apiKey = process.env.OPENAI_API_KEY || '';
 const isGemini = apiKey && (apiKey.startsWith('AIzaSy') || apiKey.startsWith('AQ.'));
 
 const openai = new OpenAI({
-  apiKey: apiKey,
+  apiKey: apiKey || 'dummy-key-to-prevent-startup-crash',
   ...(isGemini ? { baseURL: 'https://generativelanguage.googleapis.com/v1beta/openai/' } : {}),
 });
 
@@ -16,6 +16,10 @@ const openai = new OpenAI({
  * @returns {String} assistant reply text
  */
 const getChatCompletion = async (messages, systemPrompt = '', options = {}) => {
+  if (!process.env.OPENAI_API_KEY) {
+    throw new Error('OPENAI_API_KEY environment variable is missing. Please configure it in your Vercel project settings.');
+  }
+
   let {
     model,
     temperature = 0.7,

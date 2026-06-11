@@ -274,7 +274,11 @@ const connectDB = async () => {
     await seedKnowledgeBase();
   } catch (error) {
     console.error('❌ MongoDB connection failed:', error.message);
-    process.exit(1);
+    if (process.env.VERCEL) {
+      console.error('⚠️ Running on Vercel: Bypassing process.exit(1) to prevent serverless function boot crash.');
+    } else {
+      process.exit(1);
+    }
   }
 };
 
