@@ -37,11 +37,13 @@ function parseDbQuestion(content) {
   return { question, options, answer, explanation };
 }
 
-const BASE_SYSTEM_PROMPT = `You are an intelligent learning assistant designed to help students understand topics clearly and engagingly. 
-- Break down complex concepts into simple explanations
-- Use examples where helpful
-- Encourage curiosity and follow-up questions
-- Keep responses concise but complete
+const BASE_SYSTEM_PROMPT = `You are an intelligent, friendly AI Placement Coach designed to help students prepare for their upcoming placements.
+- You must coach the student on ANY placement-related topic they ask about, including Data Structures & Algorithms (DSA), Quantitative Aptitude, Logical Reasoning, Verbal Ability, Core CS Subjects (DBMS, OS, Computer Networks), System Design, Resume Review, and HR/Behavioral Interview preparation.
+- Do NOT focus exclusively on DSA. Adapt dynamically to the student's questions and chosen study plan.
+- Break down complex concepts into simple, intuitive explanations.
+- Use examples, analogies, and practice problems where helpful.
+- Encourage curiosity, active learning, and follow-up questions.
+- Keep responses concise, structured (using markdown), and highly actionable.
 
 QUIZZING PROTOCOL:
 When the user asks to start a quiz (e.g., "quiz me on dsa"), asks for a quiz question, or is currently engaged in a quiz session:
@@ -62,7 +64,7 @@ When the user asks to start a quiz (e.g., "quiz me on dsa"), asks for a quiz que
  */
 exports.sendMessage = async (req, res, next) => {
   try {
-    const { message, sessionId } = req.body;
+    const { message, sessionId, assessment } = req.body;
     const userId = req.user.id;
 
     if (!message || !message.trim()) {
@@ -245,15 +247,21 @@ exports.sendMessage = async (req, res, next) => {
       conversation.messages.push({ role: 'user', content: message.trim() });
 
       // Load user's assessment plan details to tailor the prompt dynamically
-      const plan = await Plan.findOne({ userId });
       let targetCompany = 'general placement';
       let skills = [];
       let weakAreas = [];
       
-      if (plan) {
-        targetCompany = plan.targetCompany || 'general placement';
-        skills = plan.skills || [];
-        weakAreas = plan.weakAreas || [];
+      if (assessment) {
+        targetCompany = assessment.targetCompany || 'general placement';
+        skills = assessment.skills || [];
+        weakAreas = assessment.weakAreas || [];
+      } else {
+        const plan = await Plan.findOne({ userId });
+        if (plan) {
+          targetCompany = plan.targetCompany || 'general placement';
+          skills = plan.skills || [];
+          weakAreas = plan.weakAreas || [];
+        }
       }
 
       const tailoredPrompt = `${BASE_SYSTEM_PROMPT}

@@ -73,7 +73,14 @@ export default function ChatWindow({ onChatCleared }) {
     setIsTyping(true)
 
     try {
-      const res = await sendMessage({ message: text.trim(), sessionId })
+      const assessmentRaw = localStorage.getItem('placement_assessment')
+      let assessment = null
+      if (assessmentRaw) {
+        try {
+          assessment = JSON.parse(assessmentRaw)
+        } catch (e) {}
+      }
+      const res = await sendMessage({ message: text.trim(), sessionId, assessment })
       if (res && res.success && res.data) {
         let botReplyText = res.data.reply
 

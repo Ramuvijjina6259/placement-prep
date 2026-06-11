@@ -22,6 +22,44 @@ export default function Quiz() {
   const [finished, setFinished] = useState(false)
   const [submitStatus, setSubmitStatus] = useState('') // 'saving', 'saved', 'failed'
 
+  // Load assessment to filter quiz topics
+  const assessmentRaw = localStorage.getItem('placement_assessment')
+  let weakAreas = []
+  let skills = []
+  if (assessmentRaw) {
+    try {
+      const parsed = JSON.parse(assessmentRaw)
+      weakAreas = parsed.weakAreas || []
+      skills = parsed.skills || []
+    } catch (e) {}
+  }
+
+  // Filter topics: show topic if it is a weak area or a current skill the user is preparing
+  const filteredTopics = TOPICS.filter(t => {
+    if (t.id === 'dsa') {
+      return (
+        weakAreas.includes('Coding') ||
+        weakAreas.includes('Problem Solving') ||
+        skills.includes('Data Structures') ||
+        skills.includes('Algorithms')
+      )
+    }
+    if (t.id === 'aptitude') {
+      return (
+        weakAreas.includes('Aptitude') ||
+        weakAreas.includes('Logical Reasoning') ||
+        weakAreas.includes('Verbal')
+      )
+    }
+    if (t.id === 'communication') {
+      return weakAreas.includes('Communication')
+    }
+    return true
+  })
+
+  // Fallback to all topics if none match, to ensure a user always has options
+  const displayTopics = filteredTopics.length > 0 ? filteredTopics : TOPICS
+
   const startQuiz = async (topicId) => {
     setTopic(topicId)
     setLoading(true)
@@ -168,7 +206,7 @@ export default function Quiz() {
         )}
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1.5rem' }}>
-          {TOPICS.map((t) => (
+          {displayTopics.map((t) => (
             <button
               key={t.id}
               onClick={() => startQuiz(t.id)}
