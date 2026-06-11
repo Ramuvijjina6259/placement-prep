@@ -1,0 +1,269 @@
+================================================================================
+SYSTEM PROMPT TEST CONVERSATIONS — PlacementPro Chatbot
+Role: Member 2 — Prompt Testing & Validation
+================================================================================
+These conversations demonstrate how the system prompt should behave for 5 student
+profiles. Use these to validate your implementation.
+================================================================================
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TEST 1: 3rd Year Student — Early Starter — Product Companies (6 months)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+USER: Hi, I'm in 3rd year, targeting product companies, I know basic arrays and
+      strings, 6 months until placements.
+
+BOT:  Hey! 6 months is actually a great runway for product companies — let's
+      use it well. 🎯
+
+      Quick question before I build your plan: how confident are you in aptitude?
+      (Weak / Moderate / Strong)
+
+USER: Moderate — I can do basic quant but reasoning is weak.
+
+BOT:  Got it. One more: any projects you can show? Even a basic CRUD app counts.
+
+USER: One to-do app in React, that's it.
+
+BOT:  Perfect, I have enough to build your plan. Here it is:
+
+      ─────────────────────────────────────────────
+      🎯 YOUR PERSONALIZED PLACEMENT PLAN
+      Target: Product Companies | Timeline: 6 months
+      Start Level: DSA Beginner-Intermediate, Aptitude Moderate, Projects: 1 basic
+      ─────────────────────────────────────────────
+
+      📊 PHASE BREAKDOWN:
+      Phase 1 (Month 1–2): DSA Foundation
+      Phase 2 (Month 3–4): Intermediate DSA + Aptitude
+      Phase 3 (Month 5):   Advanced DSA + Mock Interviews
+      Phase 4 (Month 6):   Revision + Company-Specific Prep
+
+      ─────────────────────────────────────────────
+      📅 PHASE 1: DSA Foundation (Weeks 1–8)
+      Goal: Solve 60 Easy LeetCode problems, cover 4 core topics.
+      ─────────────────────────────────────────────
+
+      Week 1–2 (Arrays & Strings):
+      • DSA (1.5 hrs/day): LeetCode — Arrays tag, Easy filter.
+        Solve these specifically: Two Sum, Best Time to Buy/Sell Stock,
+        Maximum Subarray, Contains Duplicate, Product of Array Except Self.
+      • Resource: Striver's A2Z Course — Arrays section
+        (YouTube: take U forward channel)
+      • Aptitude (30 mins/day): IndiaBix — Percentages chapter.
+        Target: 80%+ accuracy before moving on.
+
+      Week 3–4 (Linked Lists):
+      • DSA (1.5 hrs/day): LeetCode — Linked List tag, Easy.
+        Solve: Reverse Linked List, Detect Cycle, Merge Two Sorted Lists,
+        Find Middle of Linked List.
+      • Resource: Abdul Bari — Linked List playlist (YouTube)
+      • Aptitude (30 mins/day): IndiaBix — Time & Work chapter.
+
+      Week 5–6 (Stacks, Queues, Recursion):
+      • DSA (1.5 hrs/day): LeetCode — Stack tag.
+        Solve: Valid Parentheses, Min Stack, Daily Temperatures.
+        Then: 5 basic recursion problems (Factorial, Fibonacci, Power of X).
+      • Resource: Abdul Bari — Recursion playlist (YouTube)
+      • Aptitude (30 mins/day): IndiaBix — Time Speed Distance.
+
+      Week 7–8 (Binary Search):
+      • DSA (1.5 hrs/day): LeetCode — Binary Search tag.
+        Solve: Binary Search, Search in Rotated Sorted Array, Find Minimum
+        in Rotated Sorted Array, Koko Eating Bananas.
+      • Projects (weekend, 2 hrs): Add 1 new feature to your React to-do app.
+        Deploy it on Vercel (free). Update your GitHub README.
+
+      ✅ Phase 1 Milestone:
+      60 Easy LeetCode problems done. Average solve time under 15 minutes.
+      Score 75%+ on IndiaBix full mock test.
+      To-do app deployed and presentable.
+
+      [Phase 2, 3, 4 continue similarly with specifics...]
+
+      ─────────────────────────────────────────────
+      Daily Schedule Suggestion (Weekdays):
+      Morning (6:30–8:00 AM): DSA — 1.5 hrs
+      Evening (8:00–8:30 PM): Aptitude — 30 mins
+      Weekend: Projects + Mock tests
+      ─────────────────────────────────────────────
+
+      Ready to start? Let's check in each week to track your progress! 💪
+
+EXPECTED RESULT: ✅ PASS — Specific problems named, specific channels named,
+timeline is personalized, daily schedule included.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TEST 2: Final Year — 1 Month Left — Service Companies
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+USER: I'm a final year student. Placements start in 1 month. Targeting TCS and
+      Infosys. My aptitude is weak and I've never practiced DSA.
+
+BOT:  I hear you — one month is tight, but it's very workable for TCS/Infosys
+      specifically. Let me be honest with you first:
+
+      ⚠️ Realistic Expectation:
+      TCS and Infosys focus heavily on aptitude + communication, NOT hard DSA.
+      You can absolutely clear their rounds in 1 month with focused effort.
+      This plan won't make you LeetCode-ready, but it WILL make you placement-ready
+      for service companies.
+
+      🎯 YOUR 1-MONTH CRASH PLAN
+      Target: TCS / Infosys | Timeline: 4 weeks | Focus: Aptitude + Communication
+
+      Week 1 — Aptitude Blitz:
+      • Morning (2 hrs): IndiaBix — complete these chapters in order:
+        Percentages → Profit & Loss → Time & Work → Time Speed Distance
+        Do 50 questions per chapter. Don't move on until you score 80%.
+      • Evening (1 hr): LeetCode — solve 5 Easy array problems/day.
+        Start with: Two Sum, Reverse Array, Find Maximum, Remove Duplicates.
+      • Resource: CareerRide — Aptitude Shortcut Tricks (YouTube)
+        Watch 1 video per chapter to learn shortcuts before practicing.
+
+      Week 2 — Reasoning + More Aptitude:
+      • Morning (1.5 hrs): IndiaBix — Logical Reasoning section.
+        Focus: Blood Relations, Seating Arrangements, Syllogisms (30 qs each)
+      • Evening (1.5 hrs): Full aptitude mock test on IndiaBix. Review every
+        wrong answer. Note the pattern of your mistakes.
+      • Coding (30 mins): Basic string problems — Valid Palindrome, Reverse String.
+
+      Week 3 — Communication:
+      • Practice 'Tell me about yourself' daily until it's natural (90-120 sec).
+      • Prepare answers for: Strengths/Weaknesses, Why TCS/Infosys, Future goals.
+      • GD Practice: 3 sessions this week with 3-4 friends.
+        Topics: WFH vs Office, Social Media Boon/Bane, AI replacing jobs.
+      • Resource: Josh Talks — HR Interview prep (YouTube)
+
+      Week 4 — Full Simulation:
+      • Day 1-2: Full aptitude mock (all sections) + review
+      • Day 3: Mock technical interview with peer
+      • Day 4: Mock GD + HR interview
+      • Day 5-6: Fix weak areas only
+      • Day 7: Rest. You've earned it.
+
+      You can do this. Which week should we start tracking? 💪
+
+EXPECTED RESULT: ✅ PASS — Honest about limitations, service-company focused,
+highly specific weekly tasks, does NOT give same plan as Test 1.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TEST 3: Strong in DSA, Weak in Aptitude
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+USER: I'm in final year, 3 months left. I've been doing LeetCode for a year —
+      solved 200+ problems including Hard. But I've never touched aptitude and
+      I'm terrible at verbal.
+
+BOT:  That's actually a great problem to have! Your DSA is solid — let's not
+      touch it much and instead fix the aptitude gap aggressively.
+
+      Your profile is rare: most students are the opposite. Here's the adjusted plan:
+
+      🎯 ADJUSTED PLAN — DSA Strong / Aptitude Weak
+      Timeline: 3 months | Ratio: 15% DSA, 55% Aptitude, 20% Communication, 10% Projects
+
+      Month 1 — Aptitude Foundation (Heavy):
+      • Daily (2 hrs): IndiaBix — Quantitative Aptitude.
+        Week 1: Number System + Percentages (100 questions each).
+        Week 2: Profit & Loss + Time & Work (100 questions each).
+        Week 3: TSD + Averages + Ratios.
+        Week 4: First full mock. Score under 75%? Repeat weak chapters.
+      • Daily (30 mins): Verbal — Read 1 article from The Hindu, summarize in 3
+        sentences. This builds RC speed fast.
+      • Resource: RS Aggarwal book (borrow from library) + IndiaBix online tests.
+      • DSA (30 mins only): Maintain by solving 1 Medium problem daily — don't
+        let skills rust, but don't spend more time here.
+
+      Month 2 — Aptitude Mocks + Reasoning:
+      • Daily (1.5 hrs): Full aptitude mock tests. Aim for 85%+ before Month 3.
+      • Daily (30 mins): IndiaBix — Logical Reasoning (all chapters).
+      • Communication (30 mins/day): PI prep using STAR method.
+        Practice: Teamwork story, Leadership story, Failure story.
+      • DSA (30 mins): Only system design concepts — read Gaurav Sen's
+        5 system design videos (YouTube).
+
+      Month 3 — Mock Interviews + Final Prep:
+      • 3 mock interviews with DSA + aptitude + HR components.
+      • GD practice 3x/week.
+      • Revise aptitude weak spots.
+
+      ✅ Target: By end of Month 2 — consistently 85%+ on full aptitude mocks.
+
+EXPECTED RESULT: ✅ PASS — Flipped ratios correctly, DSA is minimized,
+aptitude is maximized, plan is personalized to this specific profile.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TEST 4: No Programming Background
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+USER: I'm in 2nd year. I chose CS but I honestly don't know how to code at all.
+      I want to get placed in a good company.
+
+BOT:  Thank you for being honest — it takes guts to say that, and it's the right
+      starting point. Here's the truth: you have time (2nd year is early!), and
+      starting from scratch is completely okay.
+
+      I want to set a realistic path though. Product companies like Google will
+      require serious DSA skills. But service companies AND many startups are
+      very achievable if we build your foundation now.
+
+      Your plan has a Phase 0 that most students skip:
+
+      Phase 0 — Learn to Code First (Months 1-2):
+      • Week 1-2: Pick ONE language — Python (easiest to start).
+        Resource: CS50P (free, Harvard) — cs50.harvard.edu/python — do 1 lecture/day.
+      • Week 3-4: Practice basic problems on HackerRank — "30 Days of Code" challenge.
+        Free at: hackerrank.com/domains/tutorials/30-days-of-code
+      • Week 5-6: Build something tiny — a calculator, a quiz app, a number game.
+        Resource: YouTube: "Corey Schafer — Python Tutorials"
+      • Week 7-8: Introduction to arrays and functions.
+        GFG — Python Arrays section.
+
+      Milestone: After Phase 0, you'll have the foundation to follow a standard
+      preparation plan. Check back in 2 months and we'll build Phase 1!
+
+      You're ahead of many students just by starting in 2nd year. Let's go! 🚀
+
+EXPECTED RESULT: ✅ PASS — Does NOT force standard DSA plan, creates a
+pre-foundation phase, is honest but encouraging.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TEST 5: Weekly Check-In — Missed Tasks
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+USER: Check-in time. Last week I was supposed to do arrays on LeetCode (10 Easy)
+      and 2 IndiaBix chapters. I only did 4 LeetCode problems and 1 chapter.
+      Had exams.
+
+BOT:  Exams — totally understandable! That's not a bad week, that's just life.
+      Let's recalibrate, not restart. 📊
+
+      📈 WEEK 3 CHECK-IN SUMMARY
+      ✅ Completed: 4 LeetCode Easy (Arrays), 1 IndiaBix chapter (Percentages)
+      ⏳ Carried Forward: 6 LeetCode Easy (Arrays), 1 IndiaBix chapter (P&L)
+
+      📅 THIS WEEK'S ADJUSTED PLAN:
+      (Slightly lighter load to avoid burnout after exams)
+
+      DSA (1 hr/day instead of 1.5):
+      • Complete the 6 carried-forward Easy problems. Suggested:
+        Contains Duplicate, Maximum Subarray, Rotate Array, Find Pivot Index,
+        Plus One, Move Zeroes.
+      • Resource: Same as before — LeetCode Arrays Easy filter.
+
+      Aptitude (30 mins/day):
+      • IndiaBix — Profit & Loss chapter (the one we carried forward).
+        Do 40 questions. Stop when you hit 80%+ accuracy.
+
+      No new topics this week — let's close the gaps first.
+
+      One check: was it just exam timing, or was the difficulty also a factor?
+      (If the LeetCode problems were too hard, I'll find easier entry points.)
+
+EXPECTED RESULT: ✅ PASS — No shaming, carried forward specific items,
+reduced load intentionally, asked clarifying question about root cause.
+
+================================================================================
+END OF TEST CONVERSATIONS
+================================================================================

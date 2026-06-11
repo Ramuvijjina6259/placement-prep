@@ -1,0 +1,786 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "last_updated": "2025",
+    "owner": "Member 2 - System Prompt Engineering",
+    "description": "Placement preparation knowledge base for PlacementPro chatbot"
+  },
+  "dsa_topics": {
+    "arrays_strings": {
+      "difficulty": "beginner",
+      "estimated_hours": 20,
+      "topics": [
+        "Two pointers",
+        "Sliding window",
+        "Prefix sum",
+        "Kadane's algorithm",
+        "Binary search on arrays",
+        "String manipulation",
+        "Anagram problems"
+      ],
+      "resources": {
+        "primary": "LeetCode — Arrays tag (filter: Easy first, then Medium)",
+        "video": "Striver's A2Z DSA Course — Arrays playlist (YouTube: take U forward)",
+        "reading": "GeeksforGeeks — Array Data Structure articles"
+      },
+      "practice_milestones": [
+        "Solve 20 Easy array problems on LeetCode under 20 mins each",
+        "Solve 10 Medium array problems (two-sum, max-subarray, 3Sum)",
+        "Understand and code sliding window without looking at hints"
+      ],
+      "ready_when": "Solving Easy in <10 mins, Medium in <25 mins consistently",
+      "specific_problems": [
+        "Two Sum",
+        "Best Time to Buy and Sell Stock",
+        "Maximum Subarray",
+        "Contains Duplicate",
+        "Product of Array Except Self",
+        "3Sum",
+        "Container With Most Water",
+        "Longest Substring Without Repeating"
+      ]
+    },
+    "linked_lists": {
+      "difficulty": "beginner_intermediate",
+      "estimated_hours": 12,
+      "topics": [
+        "Reversal",
+        "Floyd's cycle detection",
+        "Merge sorted lists",
+        "Finding middle",
+        "Remove Nth from end"
+      ],
+      "resources": {
+        "primary": "LeetCode — Linked List tag",
+        "video": "Abdul Bari — Linked List playlist (YouTube)",
+        "reading": "GeeksforGeeks — Linked List articles"
+      },
+      "practice_milestones": [
+        "Code singly linked list from scratch without reference",
+        "Solve 10 LeetCode Linked List Easy problems",
+        "Solve Floyd's cycle detection from memory"
+      ],
+      "ready_when": "Can implement all basic operations in under 15 minutes",
+      "specific_problems": [
+        "Reverse Linked List",
+        "Detect Cycle",
+        "Merge Two Sorted Lists",
+        "Remove Nth Node From End",
+        "LRU Cache (advanced)"
+      ]
+    },
+    "trees_bst": {
+      "difficulty": "intermediate",
+      "estimated_hours": 25,
+      "topics": [
+        "Traversals (inorder/preorder/postorder/level-order)",
+        "Height and diameter",
+        "BST operations",
+        "Lowest Common Ancestor",
+        "Serialize/Deserialize"
+      ],
+      "resources": {
+        "primary": "LeetCode — Tree tag (filter by difficulty)",
+        "video": "Striver — Tree playlist on YouTube (take U forward channel)",
+        "reading": "GeeksforGeeks — Binary Tree articles"
+      },
+      "practice_milestones": [
+        "Implement all 4 traversals from memory",
+        "Solve 15 Tree problems on LeetCode (mix of Easy/Medium)",
+        "Solve LCA without looking at solution"
+      ],
+      "ready_when": "Comfortable with recursive and iterative tree traversals",
+      "specific_problems": [
+        "Binary Tree Level Order Traversal",
+        "Maximum Depth",
+        "Symmetric Tree",
+        "Path Sum",
+        "Lowest Common Ancestor of BST",
+        "Validate BST",
+        "Diameter of Binary Tree"
+      ]
+    },
+    "graphs": {
+      "difficulty": "advanced",
+      "estimated_hours": 30,
+      "topics": [
+        "BFS and DFS",
+        "Dijkstra's algorithm",
+        "Union-Find",
+        "Topological sort",
+        "Cycle detection",
+        "Shortest path"
+      ],
+      "resources": {
+        "primary": "LeetCode — Graph tag (Medium and Hard)",
+        "video": "William Fiset — Graph Theory playlist (YouTube)",
+        "reading": "GeeksforGeeks — Graph Data Structure and Algorithms",
+        "extra": "Striver's Graph Series (take U forward YouTube)"
+      },
+      "practice_milestones": [
+        "Implement BFS and DFS from scratch",
+        "Solve 10 Graph Medium problems on LeetCode",
+        "Implement Dijkstra's without reference"
+      ],
+      "ready_when": "Can identify which graph algorithm applies to a problem within 2 minutes",
+      "specific_problems": [
+        "Number of Islands",
+        "Clone Graph",
+        "Course Schedule",
+        "Network Delay Time",
+        "Word Ladder",
+        "Pacific Atlantic Water Flow"
+      ]
+    },
+    "dynamic_programming": {
+      "difficulty": "advanced",
+      "estimated_hours": 35,
+      "topics": [
+        "1D DP (Fibonacci, Climbing Stairs)",
+        "2D DP (Knapsack, LCS)",
+        "DP on strings",
+        "DP on trees",
+        "Bitmask DP"
+      ],
+      "resources": {
+        "primary": "LeetCode — Dynamic Programming tag",
+        "video": "Aditya Verma — DP playlist (YouTube) — THE best free DP course",
+        "reading": "GeeksforGeeks — Dynamic Programming articles",
+        "extra": "Striver DP series — take U forward YouTube"
+      },
+      "practice_milestones": [
+        "Solve 10 Easy DP problems recognizing the subproblem structure",
+        "Solve classic problems: 0/1 Knapsack, LCS, Longest Palindromic Substring",
+        "Solve 5 Medium DP problems without hints"
+      ],
+      "ready_when": "Can identify DP pattern (top-down vs bottom-up) within 3 minutes",
+      "specific_problems": [
+        "Climbing Stairs",
+        "House Robber",
+        "Coin Change",
+        "Longest Common Subsequence",
+        "0/1 Knapsack",
+        "Edit Distance",
+        "Burst Balloons"
+      ]
+    }
+  },
+  "aptitude_topics": {
+    "quantitative": {
+      "difficulty": "beginner_to_intermediate",
+      "estimated_hours": 20,
+      "chapters": [
+        "Number System",
+        "Percentages",
+        "Profit & Loss",
+        "Time & Work",
+        "Time Speed Distance",
+        "Averages",
+        "Ratios & Proportions",
+        "Permutations & Combinations"
+      ],
+      "resources": {
+        "primary": "IndiaBix — Quantitative Aptitude (indiabix.com) — free mock tests",
+        "book": "RS Aggarwal — Quantitative Aptitude (borrow from library)",
+        "video": "CareerRide — Aptitude Shortcut Tricks (YouTube)",
+        "practice": "GFG Aptitude section (geeksforgeeks.org/aptitude-questions-and-answers)"
+      },
+      "practice_milestones": [
+        "Complete 2 chapters per week with 80%+ accuracy on IndiaBix",
+        "Score 75%+ on 3 consecutive full mock tests",
+        "Solve each problem type in under 90 seconds"
+      ],
+      "ready_when": "Consistently scoring 80%+ on IndiaBix mock tests with time pressure"
+    },
+    "logical_reasoning": {
+      "difficulty": "beginner",
+      "estimated_hours": 15,
+      "chapters": [
+        "Blood Relations",
+        "Seating Arrangements",
+        "Syllogisms",
+        "Direction Sense",
+        "Coding-Decoding",
+        "Analogies",
+        "Series Completion"
+      ],
+      "resources": {
+        "primary": "IndiaBix — Logical Reasoning section",
+        "video": "Freshersworld — Logical Reasoning tricks (YouTube)",
+        "practice": "GFG — Logical Reasoning practice"
+      },
+      "practice_milestones": [
+        "Solve 30 questions per topic before moving to next",
+        "Complete seating arrangement puzzles in under 8 minutes",
+        "Score 85%+ on IndiaBix reasoning mocks"
+      ],
+      "ready_when": "Pattern recognition is fast — solving most questions within 60 seconds"
+    },
+    "verbal_english": {
+      "difficulty": "varies",
+      "estimated_hours": 12,
+      "chapters": [
+        "Reading Comprehension",
+        "Fill in the Blanks",
+        "Sentence Correction",
+        "Vocabulary (synonyms/antonyms)",
+        "Para Jumbles"
+      ],
+      "resources": {
+        "primary": "IndiaBix — Verbal Ability section",
+        "app": "Duolingo (daily 10 minutes for vocabulary)",
+        "reading": "Read 1 article from The Hindu or BBC daily for comprehension practice"
+      },
+      "practice_milestones": [
+        "Learn 10 new words daily for 30 days",
+        "Score 80%+ on 5 RC passages on IndiaBix",
+        "Zero errors in sentence correction section"
+      ],
+      "ready_when": "Completing verbal section in 60% of allotted time with 80%+ accuracy"
+    }
+  },
+  "communication_skills": {
+    "group_discussion": {
+      "estimated_hours": 8,
+      "topics": [
+        "How to initiate a GD",
+        "How to add value mid-discussion",
+        "How to conclude effectively",
+        "Handling counter-arguments politely"
+      ],
+      "resources": {
+        "primary": "MBA Crystal Ball — GD topics and tips (mbacrystalball.com)",
+        "video": "Josh Talks — Communication skills for placements (YouTube)",
+        "practice": "Form a group with 3-4 friends and practice weekly"
+      },
+      "hot_gd_topics": [
+        "Work from home vs office",
+        "AI replacing jobs",
+        "Social media: boon or bane",
+        "Is college education still relevant",
+        "Startup culture vs corporate stability"
+      ],
+      "milestones": [
+        "Speak confidently for 2 minutes without fillers",
+        "Successfully initiate a GD on an unfamiliar topic",
+        "Summarize a 10-minute GD in under 60 seconds"
+      ]
+    },
+    "personal_interview": {
+      "estimated_hours": 10,
+      "topics": [
+        "Tell me about yourself (2-min version)",
+        "Strengths and weaknesses",
+        "Why this company",
+        "Where do you see yourself in 5 years",
+        "STAR method for behavioral questions"
+      ],
+      "resources": {
+        "primary": "YouTube: InterviewBit — HR Interview Questions playlist",
+        "star_method": "Situation → Task → Action → Result framework",
+        "practice": "Record yourself answering on phone camera, review playback"
+      },
+      "star_examples": {
+        "teamwork": "Use a college project where you resolved a conflict",
+        "leadership": "Use a time you took initiative in a group assignment",
+        "failure": "Be honest, focus 80% on what you LEARNED"
+      },
+      "milestones": [
+        "Deliver 'tell me about yourself' in exactly 90-120 seconds",
+        "Answer 10 most common HR questions without hesitation",
+        "Practice mock interview with a friend who gives critical feedback"
+      ]
+    },
+    "technical_interview": {
+      "estimated_hours": 15,
+      "topics": [
+        "Thinking out loud while coding",
+        "Clarifying problem constraints",
+        "Analyzing time/space complexity",
+        "Handling hints gracefully",
+        "OS, DBMS, Networking basics for service companies"
+      ],
+      "resources": {
+        "primary": "LeetCode — discuss section for approach explanations",
+        "video": "Gaurav Sen — System Design basics (YouTube)",
+        "cs_fundamentals": "GeeksforGeeks — GATE CS subjects (OS, DBMS, CN)"
+      }
+    }
+  },
+  "projects": {
+    "what_makes_good_project": [
+      "Solves a real problem (even a small one)",
+      "Has a live demo or deployed URL",
+      "Clean, readable code on GitHub with good commit history",
+      "README explains: what it does, tech stack, how to run",
+      "Shows learning progression (not just a tutorial copy)"
+    ],
+    "recommended_project_ideas": {
+      "beginner": [
+        "Personal portfolio website",
+        "To-do app with CRUD",
+        "Weather app using free API"
+      ],
+      "intermediate": [
+        "Chat application",
+        "Expense tracker with charts",
+        "REST API with authentication",
+        "Blog platform with CMS"
+      ],
+      "advanced": [
+        "ML model with web interface",
+        "Real-time collaborative tool",
+        "Full-stack e-commerce with payment gateway mock"
+      ]
+    },
+    "github_profile_tips": [
+      "Pin your 4-6 best repositories",
+      "Maintain a profile README (github.com/username)",
+      "Write descriptive commit messages (not 'update' or 'fix')",
+      "Have at least 30 consecutive days of contribution history",
+      "Star relevant repositories to show interests"
+    ],
+    "resources": {
+      "project_ideas": "YouTube: Traversy Media, FreeCodeCamp (for any tech stack)",
+      "deployment": "Vercel (frontend), Render (backend) — both free tier",
+      "design": "Figma (free) for UI mockups before coding"
+    }
+  },
+  "company_categories": {
+    "product_companies": {
+      "examples": [
+        "Google",
+        "Microsoft",
+        "Amazon",
+        "Flipkart",
+        "Zomato",
+        "Razorpay",
+        "CRED"
+      ],
+      "what_they_look_for": [
+        "Strong DSA (LeetCode Medium/Hard)",
+        "Problem-solving speed",
+        "Clean code",
+        "System design basics (for some)",
+        "CS fundamentals"
+      ],
+      "typical_rounds": [
+        "Online coding test (2-3 DSA problems)",
+        "Technical interview 1 (DSA)",
+        "Technical interview 2 (DSA + projects)",
+        "HR round"
+      ],
+      "cutoff_cgpa": "Usually 7.0+",
+      "prep_focus": "70% DSA, 15% projects, 10% CS fundamentals, 5% aptitude"
+    },
+    "service_companies": {
+      "examples": [
+        "TCS",
+        "Infosys",
+        "Wipro",
+        "Cognizant",
+        "HCL",
+        "Accenture",
+        "Capgemini"
+      ],
+      "what_they_look_for": [
+        "Aptitude (quant, reasoning, verbal)",
+        "Communication skills",
+        "Basic coding (not advanced DSA)",
+        "Attitude and trainability"
+      ],
+      "typical_rounds": [
+        "Online aptitude test",
+        "Group discussion",
+        "Technical interview (basic)",
+        "HR interview"
+      ],
+      "cutoff_cgpa": "60% aggregate throughout",
+      "prep_focus": "40% aptitude, 25% communication, 20% basic coding, 15% projects"
+    },
+    "startups": {
+      "examples": [
+        "Varies widely by stage"
+      ],
+      "what_they_look_for": [
+        "Hands-on projects",
+        "Ability to learn fast",
+        "Product thinking",
+        "Good communication",
+        "Cultural fit"
+      ],
+      "typical_rounds": [
+        "Portfolio/project review",
+        "Technical discussion",
+        "Culture fit chat"
+      ],
+      "cutoff_cgpa": "Less strict — projects matter more",
+      "prep_focus": "40% strong projects, 25% communication, 25% DSA, 10% product sense"
+    }
+  },
+  "preparation_timelines": {
+    "6_month_plan": {
+      "phase_1": {
+        "duration": "Month 1-2",
+        "name": "Foundation Building",
+        "dsa_focus": "Arrays, Strings, Linked Lists, Basic Recursion",
+        "aptitude_focus": "Number System, Percentages, Basic Reasoning",
+        "projects_focus": "Polish existing projects, start GitHub profile",
+        "weekly_hours": {
+          "dsa": 10,
+          "aptitude": 5,
+          "projects": 3,
+          "communication": 2
+        },
+        "milestone": "Solve 50 Easy LeetCode problems, score 70%+ on IndiaBix mock"
+      },
+      "phase_2": {
+        "duration": "Month 3-4",
+        "name": "Core Skill Development",
+        "dsa_focus": "Trees, Graphs, Sorting algorithms, Stacks/Queues",
+        "aptitude_focus": "Time-Speed-Distance, Logical Reasoning, Verbal",
+        "projects_focus": "Build 1 new significant project",
+        "weekly_hours": {
+          "dsa": 12,
+          "aptitude": 6,
+          "projects": 5,
+          "communication": 2
+        },
+        "milestone": "Solve 30 Medium LeetCode, score 80%+ on aptitude mock"
+      },
+      "phase_3": {
+        "duration": "Month 5",
+        "name": "Advanced Topics + Mock Interviews",
+        "dsa_focus": "Dynamic Programming, Advanced Graphs, Heap",
+        "aptitude_focus": "Speed practice, full-length mocks",
+        "projects_focus": "Deploy project, write case study",
+        "communication_focus": "GD practice, PI prep, STAR method",
+        "weekly_hours": {
+          "dsa": 10,
+          "aptitude": 5,
+          "projects": 3,
+          "communication": 5
+        },
+        "milestone": "Solve 10 Hard LeetCode, consistently 85%+ on aptitude mocks"
+      },
+      "phase_4": {
+        "duration": "Month 6",
+        "name": "Revision + Interview Readiness",
+        "focus": "Revise weak areas, mock interviews, company-specific prep",
+        "weekly_hours": {
+          "revision": 10,
+          "mock_interviews": 8,
+          "communication": 5
+        },
+        "milestone": "Complete 5 mock interviews, fix all identified weak areas"
+      }
+    },
+    "3_month_plan": {
+      "phase_1": {
+        "duration": "Month 1",
+        "name": "Rapid Foundation",
+        "dsa_focus": "Arrays, Strings, Linked Lists, Stacks/Queues (skip advanced)",
+        "aptitude_focus": "High-yield chapters: Percentages, T&W, TSD, Basic Reasoning",
+        "weekly_hours": {
+          "dsa": 14,
+          "aptitude": 7,
+          "projects": 2,
+          "communication": 2
+        },
+        "milestone": "Solve 40 Easy LeetCode, complete top-5 aptitude chapters on IndiaBix"
+      },
+      "phase_2": {
+        "duration": "Month 2",
+        "name": "Intermediate Push",
+        "dsa_focus": "Trees, Basic Graphs, DP (1D only), Binary Search",
+        "aptitude_focus": "Full mocks daily — all 3 sections",
+        "projects_focus": "Deploy 1 project, clean GitHub",
+        "weekly_hours": {
+          "dsa": 14,
+          "aptitude": 8,
+          "projects": 3,
+          "communication": 3
+        },
+        "milestone": "Solve 20 Medium LeetCode, score 80%+ in 3 consecutive aptitude mocks"
+      },
+      "phase_3": {
+        "duration": "Month 3",
+        "name": "Interview Readiness",
+        "focus": "Mock interviews, GD practice, resume prep, company-specific research",
+        "weekly_hours": {
+          "dsa_revision": 8,
+          "mock_interviews": 8,
+          "communication": 7,
+          "projects": 2
+        },
+        "milestone": "3 mock interviews done with feedback, all weak areas addressed"
+      }
+    },
+    "1_month_crash_plan": {
+      "warning": "This is a high-pressure plan. Honest expectation: service companies are realistic. Product companies are a stretch — aim for them in future rounds.",
+      "week_1": {
+        "focus": "Aptitude Blitz + Basic Coding",
+        "daily_tasks": [
+          "2 hours: IndiaBix — complete 2 aptitude chapters with 80%+ accuracy",
+          "1 hour: LeetCode Easy (5 problems/day — arrays and strings only)",
+          "30 mins: GFG — read about company selection process"
+        ],
+        "milestone": "Complete top 6 aptitude chapters, solve 30 Easy LeetCode"
+      },
+      "week_2": {
+        "focus": "Aptitude Mocks + Intermediate DSA",
+        "daily_tasks": [
+          "1.5 hours: Full aptitude mock test daily + review wrong answers",
+          "1.5 hours: LeetCode — Trees and Linked Lists (Easy/Medium)",
+          "30 mins: CareerRide — reasoning shortcuts"
+        ],
+        "milestone": "80%+ on aptitude mocks, solve 15 Tree problems"
+      },
+      "week_3": {
+        "focus": "Communication + Projects",
+        "daily_tasks": [
+          "1 hour: PI prep — practice 'tell me about yourself' and 10 HR questions",
+          "1 hour: GD practice with friends (3x this week)",
+          "2 hours: Clean up GitHub, write project READMEs"
+        ],
+        "milestone": "2 mock GDs done, 'tell me about yourself' polished"
+      },
+      "week_4": {
+        "focus": "Full Simulation",
+        "daily_tasks": [
+          "Day 1-3: Full mock aptitude tests + review",
+          "Day 4-5: Mock technical interview with a peer",
+          "Day 6: Mock HR interview",
+          "Day 7: Rest and light revision of weakest area"
+        ],
+        "milestone": "Feel confident walking into any service company round"
+      }
+    }
+  },
+  "dsa_quiz_questions": [
+    {
+      "question": "What is the average time complexity of searching for an element in a Balanced Binary Search Tree (like AVL tree)?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": "O(log n)",
+      "explanation": "In a balanced BST, the height of the tree is O(log n), which is the maximum number of comparisons needed to search an element."
+    },
+    {
+      "question": "Which data structure uses the LIFO (Last In First Out) principle?",
+      "options": [
+        "Queue",
+        "Stack",
+        "Heap",
+        "Linked List"
+      ],
+      "answer": "Stack",
+      "explanation": "A Stack operates on LIFO (Last In First Out), where the last inserted element is the first one to be removed."
+    },
+    {
+      "question": "What is the worst-case space complexity of Depth First Search (DFS) on a graph represented as an adjacency list, where V is the number of vertices?",
+      "options": [
+        "O(1)",
+        "O(V)",
+        "O(E)",
+        "O(V + E)"
+      ],
+      "answer": "O(V)",
+      "explanation": "The recursion stack in DFS can grow up to O(V) in the worst case (e.g., a path graph)."
+    },
+    {
+      "question": "Which of the following sorting algorithms is NOT stable by default?",
+      "options": [
+        "Merge Sort",
+        "Insertion Sort",
+        "QuickSort",
+        "Bubble Sort"
+      ],
+      "answer": "QuickSort",
+      "explanation": "QuickSort partition swap operations can change the relative order of equal elements, making it unstable by default."
+    },
+    {
+      "question": "What is the best-case time complexity of Bubble Sort when sorting an already sorted array of n elements (assuming optimized version)?",
+      "options": [
+        "O(1)",
+        "O(n)",
+        "O(n log n)",
+        "O(n^2)"
+      ],
+      "answer": "O(n)",
+      "explanation": "An optimized Bubble Sort checks if any swaps were made in the first pass; if none, it terminates in O(n) time."
+    },
+    {
+      "question": "Which data structure is typically used to implement Breadth-First Search (BFS) on a graph?",
+      "options": [
+        "Stack",
+        "Queue",
+        "Priority Queue",
+        "Deque"
+      ],
+      "answer": "Queue",
+      "explanation": "BFS explores nodes level by level, using a FIFO queue to track the order of vertices to visit next."
+    },
+    {
+      "question": "What is the time complexity to insert a new element at the beginning of a singly linked list of size n?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": "O(1)",
+      "explanation": "Inserting at the head of a linked list only requires updating the head pointer and the new node's next pointer, taking constant time."
+    },
+    {
+      "question": "In hash tables, what is the average-case time complexity of lookup/search operations?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": "O(1)",
+      "explanation": "With a good hash function and proper collision resolution, lookup/search operates in constant average time O(1)."
+    },
+    {
+      "question": "Which algorithm is used to find the shortest path from a single source vertex to all other vertices in a weighted graph with non-negative edge weights?",
+      "options": [
+        "Kruskal's Algorithm",
+        "Prim's Algorithm",
+        "Dijkstra's Algorithm",
+        "Floyd-Warshall Algorithm"
+      ],
+      "answer": "Dijkstra's Algorithm",
+      "explanation": "Dijkstra's algorithm solves the single-source shortest path problem on weighted graphs with non-negative edge weights."
+    },
+    {
+      "question": "What is the time complexity to find the maximum element in a Max-Heap of size n?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "answer": "O(1)",
+      "explanation": "In a Max-Heap, the maximum element is always stored at the root, so it can be retrieved in constant O(1) time."
+    }
+  ],
+  "aptitude_quiz_questions": [
+    {
+      "question": "A train 120 meters long is running with a speed of 60 km/hr. In what time will it pass a boy who is running at 6 km/hr in the direction opposite to that in which the train is going?",
+      "options": [
+        "6.54 sec",
+        "44.32 sec",
+        "55 sec",
+        "30.2 sec"
+      ],
+      "answer": "6.54 sec",
+      "explanation": "Relative speed = (60 + 6) km/hr = 66 km/hr = 66 * 5/18 m/sec = 55/3 m/sec. Time taken = Distance / Relative speed = 120 / (55/3) = 6.54 sec."
+    },
+    {
+      "question": "Look at this series: 2, 1, (1/2), (1/4), ... What number should come next?",
+      "options": [
+        "(1/3)",
+        "(1/8)",
+        "(2/8)",
+        "(1/16)"
+      ],
+      "answer": "(1/8)",
+      "explanation": "This is a simple division series; each number is one-half of the previous number."
+    },
+    {
+      "question": "A sum of money at simple interest amounts to Rs. 815 in 3 years and to Rs. 854 in 4 years. The sum is:",
+      "options": [
+        "Rs. 650",
+        "Rs. 690",
+        "Rs. 698",
+        "Rs. 700"
+      ],
+      "answer": "Rs. 698",
+      "explanation": "SI for 1 year = 854 - 815 = 39. SI for 3 years = 39 * 3 = 117. Principal = 815 - 117 = Rs. 698."
+    },
+    {
+      "question": "Three unbiased coins are tossed. What is the probability of getting at most two heads?",
+      "options": [
+        "3/4",
+        "1/4",
+        "3/8",
+        "7/8"
+      ],
+      "answer": "7/8",
+      "explanation": "Sample space size = 8. Outcomes with at most 2 heads = all except HHH (7 outcomes). Probability = 7/8."
+    },
+    {
+      "question": "In a certain code, MONKEY is written as XDJMNL. How is TIGER written in that code?",
+      "options": [
+        "QDFHS",
+        "SDFHS",
+        "SHFDQ",
+        "UJHFS"
+      ],
+      "answer": "QDFHS",
+      "explanation": "The letters of the word are written in reverse order and then each letter is moved one step backward."
+    }
+  ],
+  "communication_quiz_questions": [
+    {
+      "question": "Which of the following is the most appropriate way to answer \"Tell me about yourself\"?",
+      "options": [
+        "Summarize your life story from childhood",
+        "List your hobbies and family background",
+        "Highlight your relevant skills, recent experience, and why you are fit for the role",
+        "Explain what you do not like about your current job"
+      ],
+      "answer": "Highlight your relevant skills, recent experience, and why you are fit for the role",
+      "explanation": "The interviewer wants a professional summary of your skills and experiences that are relevant to the position."
+    },
+    {
+      "question": "What does the \"S\" in the STAR method for behavioral interviews stand for?",
+      "options": [
+        "Story",
+        "Situation",
+        "Symptom",
+        "Solution"
+      ],
+      "answer": "Situation",
+      "explanation": "STAR stands for Situation, Task, Action, Result."
+    },
+    {
+      "question": "During a Group Discussion (GD), what is the best way to handle a disagreement?",
+      "options": [
+        "Raise your voice to be heard",
+        "Acknowledge their point respectfully, then state your perspective with logic",
+        "Ignore the person and talk to someone else",
+        "Tell them they are completely wrong"
+      ],
+      "answer": "Acknowledge their point respectfully, then state your perspective with logic",
+      "explanation": "Constructive disagreement shows maturity, active listening, and strong interpersonal skills."
+    },
+    {
+      "question": "When an interviewer asks \"What is your greatest weakness?\", what is the best approach?",
+      "options": [
+        "Say you work too hard or are a perfectionist",
+        "State a genuine weakness and explain the actionable steps you are taking to improve it",
+        "Say you do not have any weaknesses",
+        "List multiple serious flaws"
+      ],
+      "answer": "State a genuine weakness and explain the actionable steps you are taking to improve it",
+      "explanation": "This shows self-awareness and a proactive attitude towards self-improvement."
+    },
+    {
+      "question": "Why is active listening important during a technical interview?",
+      "options": [
+        "It allows you to rest your voice",
+        "It helps you memorize the interviewer words",
+        "It ensures you fully understand constraints, hints, and requirements before solving",
+        "It proves you are obedient"
+      ],
+      "answer": "It ensures you fully understand constraints, hints, and requirements before solving",
+      "explanation": "Interviewers often drop hints or state edge cases. Active listening ensures you do not miss them."
+    }
+  ]
+}
