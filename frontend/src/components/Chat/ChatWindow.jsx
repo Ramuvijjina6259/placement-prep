@@ -4,15 +4,60 @@ import ChatInput from './ChatInput'
 import TypingIndicator from './TypingIndicator'
 import { sendMessage, getHistory, deleteSession, updateTaskStatus } from '../../services/api'
 
-const WELCOME = {
-  id: 'welcome',
-  role: 'bot',
-  text: "👋 Welcome to Placement Preparation! I'm your AI placement coach.\n\nI can help you with:\n• Personalized study plans\n• DSA practice & code review\n• Mock interview prep\n• Aptitude & reasoning\n\nWhat would you like to work on today?",
-  timestamp: new Date().toISOString(),
+const getDynamicWelcome = () => {
+  const assessmentRaw = localStorage.getItem('placement_assessment')
+  if (assessmentRaw) {
+    try {
+      const assessment = JSON.parse(assessmentRaw)
+      const name = assessment.name || 'Student'
+      const company = assessment.targetCompany || ''
+      const weakAreas = assessment.weakAreas || []
+      
+      let introText = `👋 Welcome back, ${name}! I'm your AI placement coach.`
+      if (company && company !== 'Other') {
+        introText += ` I'm fully tuned to help you prepare for **${company}**.`
+      }
+      
+      let topicsText = ""
+      if (weakAreas.length > 0) {
+        topicsText = `\n\nBased on your selected focus areas, I am ready to coach you in:\n`
+        weakAreas.forEach(area => {
+          if (area === 'Coding' || area === 'Problem Solving') {
+            topicsText += `• **DSA & Coding Problems** (LeetCode patterns, recursion, trees, graphs)\n`
+          } else if (area === 'Aptitude' || area === 'Logical Reasoning' || area === 'Verbal') {
+            topicsText += `• **Aptitude & Reasoning** (quant, puzzles, logical deductions)\n`
+          } else if (area === 'Core CS') {
+            topicsText += `• **Core CS Subjects** (DBMS, Operating Systems, Computer Networks)\n`
+          } else if (area === 'Communication') {
+            topicsText += `• **Communication & HR Prep** (STAR behavioral method, HR mock rounds, resume guidance)\n`
+          } else {
+            topicsText += `• **${area}** practice\n`
+          }
+        })
+      } else {
+        topicsText = `\n\nI can help you with DSA practice, mock interviews, Core CS subjects, aptitude, or resume feedback.`
+      }
+      
+      return {
+        id: 'welcome',
+        role: 'bot',
+        text: `${introText}${topicsText}\nWhat would you like to work on today?`,
+        timestamp: new Date().toISOString(),
+      }
+    } catch (e) {
+      console.error(e)
+    }
+  }
+  return {
+    id: 'welcome',
+    role: 'bot',
+    text: "👋 Welcome to Placement Preparation! I'm your AI placement coach.\n\nI can help you with:\n• Personalized study plans\n• DSA practice & code review\n• Mock interview prep\n• Aptitude & reasoning\n\nWhat would you like to work on today?",
+    timestamp: new Date().toISOString(),
+  }
 }
 
 export default function ChatWindow({ onChatCleared }) {
-  const [messages, setMessages] = useState([WELCOME])
+  const [messages, setMessages] = useState(() => [getDynamicWelcome()])
   const [isTyping, setIsTyping] = useState(false)
   const [sessionId, setSessionId] = useState(() => {
     let id = localStorage.getItem('placement_chat_session_id')
@@ -49,12 +94,12 @@ export default function ChatWindow({ onChatCleared }) {
           if (loaded.length > 0) {
             setMessages(loaded)
           } else {
-            setMessages([WELCOME])
+            setMessages([getDynamicWelcome()])
           }
         }
       } catch (err) {
         console.log('No history found for session, starting fresh')
-        setMessages([WELCOME])
+        setMessages([getDynamicWelcome()])
       }
     }
     loadHistory()
@@ -144,7 +189,7 @@ export default function ChatWindow({ onChatCleared }) {
     const newSessionId = 'session-' + Math.random().toString(36).substring(2, 9)
     localStorage.setItem('placement_chat_session_id', newSessionId)
     setSessionId(newSessionId)
-    setMessages([WELCOME])
+    setMessages([getDynamicWelcome()])
     // Notify parent to collapse the AI coach panel
     if (onChatCleared) onChatCleared()
   }

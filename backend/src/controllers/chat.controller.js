@@ -95,6 +95,23 @@ exports.sendMessage = async (req, res, next) => {
     let aiReply = '';
     let processedAsQuiz = false;
 
+    // Pre-fetch assessment context details for quiz & coaching personalization
+    let targetCompany = 'general placement';
+    let skills = [];
+    let weakAreas = [];
+    if (assessment) {
+      targetCompany = assessment.targetCompany || 'general placement';
+      skills = assessment.skills || [];
+      weakAreas = assessment.weakAreas || [];
+    } else {
+      const plan = await Plan.findOne({ userId });
+      if (plan) {
+        targetCompany = plan.targetCompany || 'general placement';
+        skills = plan.skills || [];
+        weakAreas = plan.weakAreas || [];
+      }
+    }
+
     // A. Handle active quiz responses
     if (conversation.metadata.quizState.active && conversation.metadata.quizState.questions.length > 0) {
       processedAsQuiz = true;
@@ -198,15 +215,42 @@ exports.sendMessage = async (req, res, next) => {
       processedAsQuiz = true;
       const KnowledgeBase = require('../models/knowledgeBase.model');
       
-      // Determine topic
-      let requestedTopic = 'dsa';
-      let displayTopic = 'DSA';
+      // Determine topic based on message keywords or student weak areas fallback
+      let requestedTopic = '';
+      let displayTopic = '';
       if (lowerMessage.includes('aptitude') || lowerMessage.includes('math') || lowerMessage.includes('quant')) {
         requestedTopic = 'aptitude';
         displayTopic = 'Aptitude';
       } else if (lowerMessage.includes('communication') || lowerMessage.includes('hr') || lowerMessage.includes('interview')) {
         requestedTopic = 'communication';
         displayTopic = 'Communication';
+      } else if (lowerMessage.includes('core cs') || lowerMessage.includes('dbms') || lowerMessage.includes('os') || lowerMessage.includes('networks')) {
+        requestedTopic = 'core-cs';
+        displayTopic = 'Core CS';
+      } else if (lowerMessage.includes('dsa') || lowerMessage.includes('coding') || lowerMessage.includes('algorithm')) {
+        requestedTopic = 'dsa';
+        displayTopic = 'DSA';
+      } else {
+        // Fallback to first weak area from assessment
+        if (weakAreas.length > 0) {
+          const firstWeak = weakAreas[0];
+          if (firstWeak === 'Aptitude' || firstWeak === 'Logical Reasoning' || firstWeak === 'Verbal') {
+            requestedTopic = 'aptitude';
+            displayTopic = 'Aptitude';
+          } else if (firstWeak === 'Communication') {
+            requestedTopic = 'communication';
+            displayTopic = 'Communication';
+          } else if (firstWeak === 'Core CS') {
+            requestedTopic = 'core-cs';
+            displayTopic = 'Core CS';
+          } else {
+            requestedTopic = 'dsa';
+            displayTopic = 'DSA';
+          }
+        } else {
+          requestedTopic = 'dsa';
+          displayTopic = 'DSA';
+        }
       }
 
       // Query database for quiz questions matching the topic tag
@@ -246,23 +290,7 @@ exports.sendMessage = async (req, res, next) => {
       // Add user message
       conversation.messages.push({ role: 'user', content: message.trim() });
 
-      // Load user's assessment plan details to tailor the prompt dynamically
-      let targetCompany = 'general placement';
-      let skills = [];
-      let weakAreas = [];
-      
-      if (assessment) {
-        targetCompany = assessment.targetCompany || 'general placement';
-        skills = assessment.skills || [];
-        weakAreas = assessment.weakAreas || [];
-      } else {
-        const plan = await Plan.findOne({ userId });
-        if (plan) {
-          targetCompany = plan.targetCompany || 'general placement';
-          skills = plan.skills || [];
-          weakAreas = plan.weakAreas || [];
-        }
-      }
+      // Assessment details are already pre-fetched at the beginning of the function
 
       const tailoredPrompt = `${BASE_SYSTEM_PROMPT}
 

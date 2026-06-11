@@ -27,12 +27,25 @@ export default function ChatInput({ onSend, disabled = false }) {
     { text: 'What should I study today?', label: '📚 Study Plan' },
   ]
 
-  // Add quiz chip based on weak areas
-  if (weakAreas.includes('Aptitude')) {
+  // Add quiz chips for all selected weak areas
+  let addedQuiz = false
+  if (weakAreas.includes('Coding') || weakAreas.includes('Problem Solving')) {
+    dynamicPrompts.push({ text: 'Quiz me on DSA', label: '✍️ DSA Quiz' })
+    addedQuiz = true
+  }
+  if (weakAreas.includes('Aptitude') || weakAreas.includes('Logical Reasoning') || weakAreas.includes('Verbal')) {
     dynamicPrompts.push({ text: 'Quiz me on Aptitude', label: '✍️ Aptitude Quiz' })
-  } else if (weakAreas.includes('Communication')) {
+    addedQuiz = true
+  }
+  if (weakAreas.includes('Communication')) {
     dynamicPrompts.push({ text: 'Quiz me on Communication', label: '✍️ Comm Quiz' })
-  } else {
+    addedQuiz = true
+  }
+  if (weakAreas.includes('Core CS')) {
+    dynamicPrompts.push({ text: 'Quiz me on Core CS', label: '✍️ Core CS Quiz' })
+    addedQuiz = true
+  }
+  if (!addedQuiz) {
     dynamicPrompts.push({ text: 'Quiz me on DSA', label: '✍️ DSA Quiz' })
   }
 
