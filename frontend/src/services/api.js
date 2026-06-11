@@ -47,9 +47,12 @@ export const deleteSession = (sessionId) => api.delete(`/chat/session/${sessionI
 /* ─── Plan ───────────────────────────────────── */
 export const getWeeklyPlan = (studentId) => api.get(`/plan/${studentId}`)
 export const updateTaskStatus = (taskId, status) => api.patch(`/tasks/${taskId}`, { status })
+export const deleteTask = (taskId) => api.delete(`/tasks/${taskId}`)
 
 /* ─── Progress ───────────────────────────────── */
 export const getProgress = (studentId) => api.get(`/progress/${studentId}`)
+export const getQuizQuestions = (topic) => api.get(`/progress/quiz/questions?topic=${topic}`)
+export const submitQuizScore = (quizData) => api.post('/progress/quiz', quizData)
 
 /* ─── Auth ───────────────────────────────────── */
 export const loginWithFirebase = (firebaseData) => api.post('/users/firebase-auth', firebaseData)

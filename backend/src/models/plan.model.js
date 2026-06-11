@@ -23,6 +23,11 @@ const planSchema = new mongoose.Schema(
       unique: true,
     },
     weeks: [weekSchema],
+    targetCompany: { type: String },
+    skills: [{ type: String }],
+    weakAreas: [{ type: String }],
+    studyHours: { type: String },
+    duration: { type: String },
   },
   { timestamps: true }
 );

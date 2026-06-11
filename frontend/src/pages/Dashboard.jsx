@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import StatsCard from '../components/Dashboard/StatsCard'
 import ProgressTracker from '../components/Dashboard/ProgressTracker'
 import WeeklyPlan, { MOCK_PLAN } from '../components/Dashboard/WeeklyPlan'
-import { getWeeklyPlan, getProgress, updateTaskStatus } from '../services/api'
+import { getWeeklyPlan, getProgress, updateTaskStatus, deleteTask } from '../services/api'
 
 // ── Icons ──────────────────────────────────────────────────────────────────────
 const CheckIcon = () => (
@@ -689,6 +689,31 @@ export default function Dashboard() {
     }
   }
 
+  const handleTaskDelete = async (taskId) => {
+    // Optimistic UI update: filter out the task from local state
+    const updatedWeeks = weeks.map(w => {
+      return {
+        ...w,
+        tasks: w.tasks.filter(t => t.id !== taskId)
+      }
+    })
+    setWeeks(updatedWeeks)
+
+    try {
+      const res = await deleteTask(taskId)
+      if (res && res.success) {
+        setWeeks(res.data)
+        localStorage.setItem('placement_weekly_plan', JSON.stringify(res.data))
+        // Trigger a global custom event so other views can update if needed
+        window.dispatchEvent(new Event('weekly_plan_updated'))
+      }
+    } catch (err) {
+      console.error('Failed to delete task on server:', err)
+      // Revert by reloading from server
+      loadDashboardData()
+    }
+  }
+
   // Calculate stats dynamically in real-time
   const totalTasks = weeks.reduce((acc, w) => acc + w.tasks.length, 0)
   const completedTasks = weeks.reduce((acc, w) => acc + w.tasks.filter(t => t.done).length, 0)
@@ -839,7 +864,7 @@ export default function Dashboard() {
               {[...Array(3)].map((_, i) => <div key={i} className="skeleton-plan-item" />)}
             </div>
           ) : (
-            <WeeklyPlan weeks={weeks} onWeeksChange={handleWeeksChange} />
+            <WeeklyPlan weeks={weeks} onWeeksChange={handleWeeksChange} onTaskDelete={handleTaskDelete} />
           )}
         </div>
 

@@ -7,6 +7,7 @@ router.use(protect);
 
 router.get('/', progressController.getProgress);
 router.get('/summary', progressController.getSummary);
+router.get('/quiz/questions', progressController.getQuizQuestions);
 router.get('/:studentId', progressController.getProgressByStudentId);
 router.post('/quiz', progressController.addQuizScore);
 

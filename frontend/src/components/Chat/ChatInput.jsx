@@ -1,12 +1,5 @@
 import React, { useState, useRef } from 'react'
 
-const QUICK_PROMPTS = [
-  { text: 'What should I study today?', label: '📚 Study Plan' },
-  { text: 'Quiz me on DSA', label: '✍️ DSA Quiz' },
-  { text: 'Review my weak areas', label: '🔍 Weak Areas' },
-  { text: 'Mock interview tips', label: '💡 Interview Tips' },
-]
-
 /**
  * Chat input bar with quick-prompt chips.
  *
@@ -17,6 +10,40 @@ const QUICK_PROMPTS = [
 export default function ChatInput({ onSend, disabled = false }) {
   const [value, setValue] = useState('')
   const textareaRef = useRef(null)
+
+  // Retrieve assessment choices to generate dynamic chips
+  const assessmentRaw = localStorage.getItem('placement_assessment')
+  let weakAreas = []
+  let targetCompany = ''
+  if (assessmentRaw) {
+    try {
+      const parsed = JSON.parse(assessmentRaw)
+      weakAreas = parsed.weakAreas || []
+      targetCompany = parsed.targetCompany || ''
+    } catch (e) {}
+  }
+
+  const dynamicPrompts = [
+    { text: 'What should I study today?', label: '📚 Study Plan' },
+  ]
+
+  // Add quiz chip based on weak areas
+  if (weakAreas.includes('Aptitude')) {
+    dynamicPrompts.push({ text: 'Quiz me on Aptitude', label: '✍️ Aptitude Quiz' })
+  } else if (weakAreas.includes('Communication')) {
+    dynamicPrompts.push({ text: 'Quiz me on Communication', label: '✍️ Comm Quiz' })
+  } else {
+    dynamicPrompts.push({ text: 'Quiz me on DSA', label: '✍️ DSA Quiz' })
+  }
+
+  // Add company target chip
+  if (targetCompany && targetCompany !== 'Other') {
+    dynamicPrompts.push({ text: `What is the typical interview process at ${targetCompany}?`, label: `🏢 ${targetCompany} Guide` })
+  } else {
+    dynamicPrompts.push({ text: 'Mock interview tips', label: '💡 Interview Tips' })
+  }
+
+  dynamicPrompts.push({ text: 'Review my weak areas', label: '🔍 Weak Areas' })
 
   const handleSend = () => {
     const trimmed = value.trim()
@@ -47,7 +74,7 @@ export default function ChatInput({ onSend, disabled = false }) {
     <div className="chat-input-bar">
       {/* Quick prompt chips */}
       <div className="quick-prompts-scroll">
-        {QUICK_PROMPTS.map((p) => (
+        {dynamicPrompts.map((p) => (
           <button
             key={p.text}
             type="button"

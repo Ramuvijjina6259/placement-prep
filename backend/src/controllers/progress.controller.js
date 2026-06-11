@@ -1,5 +1,6 @@
 const Progress = require('../models/progress.model');
 const Plan = require('../models/plan.model');
+const KnowledgeBase = require('../models/knowledgeBase.model');
 
 exports.getProgress = async (req, res, next) => {
   try {
@@ -146,6 +147,65 @@ exports.getSummary = async (req, res, next) => {
         weeklyActivity: progress.weeklyActivity.slice(-8),
       },
     });
+  } catch (err) {
+    next(err);
+  }
+};
+
+// Helper to parse questions from database content
+function parseDbQuestion(content) {
+  const lines = content.split('\n');
+  let question = '';
+  const options = [];
+  let answer = '';
+  let explanation = '';
+  
+  let currentSection = '';
+  for (const line of lines) {
+    if (line.startsWith('Question:')) {
+      question = line.replace('Question:', '').trim();
+      currentSection = 'question';
+    } else if (line.startsWith('Options:')) {
+      currentSection = 'options';
+    } else if (line.startsWith('Correct Answer:')) {
+      answer = line.replace('Correct Answer:', '').trim();
+      currentSection = 'answer';
+    } else if (line.startsWith('Explanation:')) {
+      explanation = line.replace('Explanation:', '').trim();
+      currentSection = 'explanation';
+    } else {
+      if (currentSection === 'options') {
+        const trimmed = line.trim();
+        if (trimmed) options.push(trimmed);
+      } else if (currentSection === 'explanation') {
+        explanation = (explanation ? explanation + '\n' : '') + line.trim();
+      }
+    }
+  }
+  return { question, options, answer, explanation };
+}
+
+exports.getQuizQuestions = async (req, res, next) => {
+  try {
+    const { topic } = req.query; // 'dsa', 'aptitude', 'communication'
+    if (!topic) {
+      return res.status(400).json({ success: false, message: 'Topic parameter is required.' });
+    }
+
+    const requestedTopic = topic.toLowerCase();
+    const quizDocs = await KnowledgeBase.find({ category: 'Quiz', tags: requestedTopic });
+
+    if (!quizDocs || quizDocs.length === 0) {
+      return res.status(404).json({ success: false, message: `No quiz questions found for topic: ${topic}.` });
+    }
+
+    const parsedQuestions = quizDocs.map(doc => parseDbQuestion(doc.content));
+    
+    // Shuffle and pick up to 10 questions
+    parsedQuestions.sort(() => 0.5 - Math.random());
+    const selectedQuestions = parsedQuestions.slice(0, Math.min(10, parsedQuestions.length));
+
+    res.json({ success: true, data: selectedQuestions });
   } catch (err) {
     next(err);
   }

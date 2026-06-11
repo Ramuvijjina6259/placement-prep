@@ -1,6 +1,7 @@
 const { v4: uuidv4 } = require('uuid');
 const Conversation = require('../models/conversation.model');
 const Progress = require('../models/progress.model');
+const Plan = require('../models/plan.model');
 const { getChatCompletion, buildSystemPrompt } = require('../services/openai.service');
 const { searchKnowledge } = require('../services/knowledge.service');
 
@@ -243,9 +244,31 @@ exports.sendMessage = async (req, res, next) => {
       // Add user message
       conversation.messages.push({ role: 'user', content: message.trim() });
 
+      // Load user's assessment plan details to tailor the prompt dynamically
+      const plan = await Plan.findOne({ userId });
+      let targetCompany = 'general placement';
+      let skills = [];
+      let weakAreas = [];
+      
+      if (plan) {
+        targetCompany = plan.targetCompany || 'general placement';
+        skills = plan.skills || [];
+        weakAreas = plan.weakAreas || [];
+      }
+
+      const tailoredPrompt = `${BASE_SYSTEM_PROMPT}
+
+STUDENT PREPARATION CONTEXT:
+- Target Company: ${targetCompany}
+- Current Skills: ${skills.length > 0 ? skills.join(', ') : 'None specified'}
+- Weak Areas (Focus Topics): ${weakAreas.length > 0 ? weakAreas.join(', ') : 'None specified'}
+
+INSTRUCTION FOR COACH:
+You are coaching this specific student. Keep in mind their target company is ${targetCompany}. Tailor all learning pathways, mock questions, coding tips, and answers to address their selected weak areas (${weakAreas.join(', ')}) and help them prepare for ${targetCompany}. Do not restrict yourself to DSA unless they ask about it or if it is one of their weak areas. Adapt fully to whichever topic they query (Aptitude, Core CS, OS/DBMS, Communication, SQL, System Design, etc.).`;
+
       // Search knowledge base for relevant context
       const knowledgeContext = await searchKnowledge(message);
-      const systemPrompt = buildSystemPrompt(BASE_SYSTEM_PROMPT, knowledgeContext);
+      const systemPrompt = buildSystemPrompt(tailoredPrompt, knowledgeContext);
 
       // Build context window for OpenAI
       const contextMessages = conversation.getContextMessages();

@@ -7,6 +7,7 @@ import Login from './pages/Login'
 import Profile from './pages/Profile'
 import Feedback from './pages/Feedback'
 import AssessmentPage from './pages/AssessmentPage'
+import Quiz from './pages/Quiz'
 
 function RequireAuth({ children }) {
   const token = localStorage.getItem('token')
@@ -31,6 +32,7 @@ export default function App() {
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/assessment" element={<AssessmentPage />} />
                 <Route path="/feedback" element={<Feedback />} />
+                <Route path="/quiz" element={<Quiz />} />
                 {/* 404 fallback */}
                 <Route
                   path="*"

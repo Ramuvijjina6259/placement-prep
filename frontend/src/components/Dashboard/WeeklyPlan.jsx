@@ -373,12 +373,12 @@ function CourseModal({ selected, onToggle, onClose }) {
   )
 }
 
-function WeekCard({ week, onTaskClick }) {
+function WeekCard({ week, onTaskClick, onTaskDelete }) {
   const [open, setOpen] = useState(week.status === 'active')
   const done = week.tasks.filter(t => t.done).length
   const total = week.tasks.length
   const pct = Math.round((done / total) * 100)
-
+ 
   return (
     <div className={`card week-card ${week.status === 'active' ? 'active' : ''}`}>
       {/* Header */}
@@ -400,7 +400,7 @@ function WeekCard({ week, onTaskClick }) {
             <p className="week-stats-desc">{done}/{total} tasks · {pct}% complete</p>
           </div>
         </div>
-
+ 
         <div className="week-header-right">
           <span className={`week-status-tag ${week.status}`}>{STATUS[week.status].label}</span>
           <svg
@@ -411,7 +411,7 @@ function WeekCard({ week, onTaskClick }) {
           </svg>
         </div>
       </button>
-
+ 
       {/* Progress strip */}
       <div className="week-progress-strip">
         <div
@@ -419,42 +419,83 @@ function WeekCard({ week, onTaskClick }) {
           style={{ width: `${pct}%` }}
         />
       </div>
-
+ 
       {/* Expandable tasks */}
       {open && (
-        <div className="week-tasks-list animate-fade-in">
+        <div className="week-tasks-list animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
           {week.tasks.map((task) => (
-            <button
-              key={task.id}
-              type="button"
-              onClick={() => onTaskClick?.(week.week, week.theme, task)}
-              className="task-row-btn"
-            >
-              {/* Checkbox indicator */}
-              <div className={`task-checkbox-box ${task.done ? 'checked' : 'unchecked'}`}>
-                {task.done && (
-                  <svg className="task-checkbox-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                )}
-              </div>
-              <div className="task-text-info">
-                <span className={`task-text ${task.done ? 'completed' : 'pending'}`}>
-                  {task.text}
-                </span>
-                <p className="task-action-tip">Click to view course details & progress</p>
-              </div>
-            </button>
+            <div key={task.id} className="task-row-wrapper animate-fade-in" style={{ display: 'flex', alignItems: 'center', width: '100%', paddingRight: '0.5rem' }}>
+              <button
+                type="button"
+                onClick={() => onTaskClick?.(week.week, week.theme, task)}
+                className="task-row-btn"
+                style={{ flex: 1, textAlign: 'left', display: 'flex', alignItems: 'center' }}
+              >
+                {/* Checkbox indicator */}
+                <div className={`task-checkbox-box ${task.done ? 'checked' : 'unchecked'}`}>
+                  {task.done && (
+                    <svg className="task-checkbox-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  )}
+                </div>
+                <div className="task-text-info">
+                  <span className={`task-text ${task.done ? 'completed' : 'pending'}`}>
+                    {task.text}
+                  </span>
+                  <p className="task-action-tip">Click to view course details & progress</p>
+                </div>
+              </button>
+              
+              {/* Delete Button */}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  if (window.confirm(`Are you sure you want to remove "${task.text}" from your plan?`)) {
+                    onTaskDelete?.(task.id)
+                  }
+                }}
+                title="Remove task"
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  color: 'rgba(239, 68, 68, 0.5)',
+                  padding: '0.375rem',
+                  cursor: 'pointer',
+                  borderRadius: '0.375rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginLeft: '0.5rem',
+                  transition: 'all 0.2s',
+                  height: '2rem',
+                  width: '2rem'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.color = '#ef4444'
+                  e.currentTarget.style.background = 'rgba(239, 68, 68, 0.1)'
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.color = 'rgba(239, 68, 68, 0.5)'
+                  e.currentTarget.style.background = 'transparent'
+                }}
+              >
+                <svg style={{ width: '1rem', height: '1rem' }} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </div>
           ))}
         </div>
       )}
     </div>
   )
 }
-
-export default function WeeklyPlan({ weeks, onWeeksChange }) {
+ 
+export default function WeeklyPlan({ weeks, onWeeksChange, onTaskDelete }) {
   const [selectedTask, setSelectedTask] = useState(null)
-
+ 
   const handleToggle = (weekNum, taskId) => {
     let newStatus = false
     const updated = weeks.map(w => {
@@ -473,7 +514,7 @@ export default function WeeklyPlan({ weeks, onWeeksChange }) {
       return w
     })
     onWeeksChange(updated, taskId, newStatus)
-
+ 
     setSelectedTask(prev => {
       if (prev && prev.task.id === taskId) {
         return {
@@ -484,11 +525,11 @@ export default function WeeklyPlan({ weeks, onWeeksChange }) {
       return prev
     })
   }
-
+ 
   const handleTaskClick = (weekNum, theme, task) => {
     setSelectedTask({ week: weekNum, theme, task })
   }
-
+ 
   return (
     <div className="weekly-plan-container animate-fade-in">
       <div className="weekly-plan-header">
@@ -500,9 +541,10 @@ export default function WeeklyPlan({ weeks, onWeeksChange }) {
           key={w.week} 
           week={w} 
           onTaskClick={handleTaskClick} 
+          onTaskDelete={onTaskDelete}
         />
       ))}
-
+ 
       {/* Interactive course modal */}
       <CourseModal 
         selected={selectedTask}

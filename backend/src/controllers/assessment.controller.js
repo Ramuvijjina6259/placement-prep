@@ -312,9 +312,22 @@ exports.submitAssessment = async (req, res, next) => {
     let plan = await Plan.findOne({ userId: user._id });
     if (plan) {
       plan.weeks = weeks;
+      plan.targetCompany = targetCompany;
+      plan.skills = skills || [];
+      plan.weakAreas = weakAreas || [];
+      plan.studyHours = studyHours;
+      plan.duration = duration || '3';
       await plan.save();
     } else {
-      plan = await Plan.create({ userId: user._id, weeks });
+      plan = await Plan.create({
+        userId: user._id,
+        weeks,
+        targetCompany,
+        skills: skills || [],
+        weakAreas: weakAreas || [],
+        studyHours,
+        duration: duration || '3',
+      });
     }
 
     // Create or update progress model
